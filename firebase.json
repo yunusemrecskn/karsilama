@@ -1,0 +1,15 @@
+{
+  "hosting": {
+    "public": "app",
+    "ignore": ["**/.*", "**/*.log"],
+    "headers": [
+      {
+        "source": "**/*.@(html|js|css|json)",
+        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+      }
+    ]
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  }
+}
