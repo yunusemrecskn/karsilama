@@ -1,0 +1,13 @@
+rules_version = '2';
+
+// Karşılama — Firestore güvenlik kuralları
+// Hesap/şifre yok. Ekibin bütün verisi teams/<ekip anahtarı>/ altında durur.
+// Anahtar app/config.js'deki 'team' ile aynıdır; site linkini bilen herkes girer.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /teams/{team}/{coll}/{id} {
+      allow read, write: if team == 'YOUR_TEAM_KEY'
+        && coll in ['jobs', 'flights', 'meta', 'files'];
+    }
+  }
+}
